@@ -88,7 +88,7 @@ CareAI는 **AI가 먼저 알아차리고, 가족에게 바로 알리는** 통합
 | | 🆘 긴급 SOS | 버튼 한 번으로 가족에게 알림, 119 화면 바로 열기 |
 | 💊 **건강** | 🩺 AI 의료 챗봇 | 증상 상담 → 진료과 안내 → 병원 예약까지 한 번에 |
 | | 💊 복약 관리 | 약 봉투 사진 한 장으로 등록, 먹을 시간에 알림 |
-| 💛 **마음** | 😊 AI 기분체크 | AI가 하루 다섯 번 먼저 안부를 묻고 대화 · 표정으로 기분 분석 |
+| 💛 **마음** | 😊 AI 기분 체크 | AI가 하루 다섯 번 먼저 안부를 묻고 대화 · 표정으로 기분 분석 |
 | | 🧩 치매 예방 게임 | 짝 맞추기 · 미로 찾기 · 사칙연산 · 초성 퀴즈 4종 |
 | 🛠️ **운영** | 🖥️ 관리자 | 회원 · 병원 · AI 상태 · 통계를 웹 화면 하나에서 관리 |
 
@@ -111,6 +111,8 @@ CareAI는 **AI가 먼저 알아차리고, 가족에게 바로 알리는** 통합
 
 ![알림 채널](./images/alert-channels.png)
 
+보호자는 알림 목록을 알림 종류별로 골라 볼 수 있습니다.
+
 </details>
 
 <details>
@@ -130,6 +132,8 @@ CareAI는 **AI가 먼저 알아차리고, 가족에게 바로 알리는** 통합
 
 ![챗봇 119 · 109](./images/chatbot-emergency.png)
 
+위기 답에는 119와 함께 자살예방 상담전화 109 버튼이 나오고, 누르면 보호자에게 알림이 가며 이력에 '챗봇 109'로 남습니다.
+
 챗봇으로 예약하면 보호자 화면에 '병원 가는 날'로 바로 보입니다.<br>(등록 병원 46곳 · 가상 데이터)
 
 ![챗봇 병원 예약](./images/chatbot-reservation.png)
@@ -146,14 +150,16 @@ CareAI는 **AI가 먼저 알아차리고, 가족에게 바로 알리는** 통합
 </details>
 
 <details>
-<summary>😊 <b>AI 기분체크</b> - AI가 먼저 안부를 묻고, 보호자는 기분을 날짜별로 봅니다</summary>
+<summary>😊 <b>AI 기분 체크</b> - AI가 먼저 안부를 묻고, 보호자는 기분을 날짜별로 봅니다</summary>
 
 - 하루 다섯 번(9 · 12 · 15 · 18 · 21시) AI가 먼저 말을 겁니다.
 - 어르신의 말을 받아쓰고(Whisper), 말 내용으로 기분을 판단합니다(EXAONE 기분 모델).
 - 대답하는 동안 2초마다 얼굴 사진도 함께 보내, 표정 분석(HSEmotion)을 보조로 씁니다.
+- 말을 3초 멈추면 대답이 저절로 보내집니다.
+- 하루 기분은 그날 대답 중 가장 많이 나온 기분으로 정하고, 같으면 우울 > 걱정 > 평온 > 기쁨 순으로 봅니다.
 - 위험 신호가 보이면 보호자에게 알립니다.
 
-![AI 기분체크](./images/mood-check.png)
+![AI 기분 체크](./images/mood-check.png)
 
 </details>
 
@@ -235,7 +241,7 @@ CareAI는 **AI가 먼저 알아차리고, 가족에게 바로 알리는** 통합
 - 🛠️ **해결**<br>말소리만 골라 받아쓰고, 기분과 위험을 따로 판단하게 나눴습니다.<br>표정 분석은 보조로만 씁니다.
 - ✅ **결과**<br>받아쓰기 오류 **14.8% → 2.4%**, 돌려 말한 위험 신호 **14% → 93%**, 잘못 울린 알림 **33% → 4%**
 
-![AI 기분체크 개선](./images/mood-improve.png)
+![AI 기분 체크 개선](./images/mood-improve.png)
 
 ### ⑤ 긴급 알림이 다른 일에 밀리지 않게 (백엔드)
 
@@ -245,7 +251,7 @@ CareAI는 **AI가 먼저 알아차리고, 가족에게 바로 알리는** 통합
 
 ### ⑥ GPU 1장으로 AI 3개 운영
 
-- 🔍 **문제**<br>장비를 늘릴 수 없어, 12GB GPU 1장을 이상 감지 · 의료 AI · AI 기분체크가 나눠 씁니다.
+- 🔍 **문제**<br>장비를 늘릴 수 없어, 12GB GPU 1장을 이상 감지 · 의료 AI · AI 기분 체크가 나눠 씁니다.
 - 🛠️ **해결**<br>화재 · 낙상은 YOLO26 nano, 흉기는 medium 모델을 쓰고, 카메라는 전체 3대까지로 정했습니다.
 - ✅ **결과**<br>서버 한 대로 운영하되, 의료 AI 답은 약 11초 걸리고 여러 명이 동시에 쓰면 차례로 기다립니다 - [한계](#-7-한계와-다음-단계)에 그대로 적었습니다.
 
@@ -285,9 +291,9 @@ CareAI는 **AI가 먼저 알아차리고, 가족에게 바로 알리는** 통합
 | 🏥 병원에 갈 기준을 알려 주나요? | 38% | **88%** |
 | 🔕 필요 없는데 119를 말하나요? (낮을수록 좋음) | 46% | **4%** |
 
-### 😊 AI 기분체크
+### 😊 AI 기분 체크
 
-![AI 기분체크 결과](./images/mood-results.png)
+![AI 기분 체크 결과](./images/mood-results.png)
 
 | 확인한 것 | 처음 | 지금 |
 | --- | :---: | :---: |
@@ -309,7 +315,7 @@ CareAI는 **AI가 먼저 알아차리고, 가족에게 바로 알리는** 통합
   불이 난 영상 24개를 AI에게 보여 주고 → 불을 찾아 알리면 정답 (24개 중 20개 → 83.3%)
 - **🩺 AI 의료 챗봇** - 질병관리청 · 2025 응급처치 가이드라인 · 국가건강정보포털
   "가슴이 쪼이고 식은땀이 나요" 같은 질문 597개를 묻고 → 119를 안내하면 정답 (팀원 2명이 문항 검수)
-- **😊 AI 기분체크** - AI Hub 어르신 대화 음성 · AI Hub 감성대화 · 네이버 CareCall 안부 전화
+- **😊 AI 기분 체크** - AI Hub 어르신 대화 음성 · AI Hub 감성대화 · 네이버 CareCall 안부 전화
   "자식들한테 짐이 되기 싫어" 같은 말을 들려주고 → 위험 신호로 알리면 정답 (팀원 2명이 정답 검수)
 
 </details>
@@ -353,13 +359,13 @@ CareAI는 **AI가 먼저 알아차리고, 가족에게 바로 알리는** 통합
 #### ⚙️ 남궁명진 &nbsp;`백엔드` `AI 개선`
 
 - Spring Boot 백엔드 전반(인증 · 연결 · SOS · 이상 감지 판정 · 알림 · 복약 · 관리자 · WebSocket), 알림 채널 연동
-- 챗봇 응급 판단 · 지시문 개선, 이상 감지 재학습, 기분체크 개선
+- 챗봇 응급 판단 · 지시문 개선, 이상 감지 재학습, 기분 체크 개선
 - 실제 화면 E2E QA 자동화
 
 #### 🤖 이재희 &nbsp;`AI 엔지니어`
 
 - 초기 화재 · 연기 · 흉기 · 낙상 통합 감지기
-- AI 기분체크 서버(대화 · 받아쓰기 · 기분 · 위험 신호 판정)
+- AI 기분 체크 서버(대화 · 받아쓰기 · 기분 · 위험 신호 판정)
 - EXAONE 감정 + 표정 결합 판정, 평가 세트 · 채점기
 
 #### 🎨 이윤아 &nbsp;`프론트엔드`
@@ -389,7 +395,7 @@ CareAI는 **AI가 먼저 알아차리고, 가족에게 바로 알리는** 통합
 | --- | --- |
 | 🎨 [SilverBridgeFe](https://github.com/Dongyang-Mirae-University-software/SilverBridgeFe) | 프론트엔드 (Next.js) |
 | ⚙️ [SilverBridgeBe](https://github.com/Dongyang-Mirae-University-software/SilverBridgeBe) | 백엔드 (Spring Boot 4) |
-| 🤖 [SilverBridgeAiServer](https://github.com/Dongyang-Mirae-University-software/SilverBridgeAiServer) | AI 서버 (이상 감지 · 의료 챗봇 · AI 기분체크 · 게임) |
+| 🤖 [SilverBridgeAiServer](https://github.com/Dongyang-Mirae-University-software/SilverBridgeAiServer) | AI 서버 (이상 감지 · 의료 챗봇 · AI 기분 체크 · 게임) |
 | 🏥 [SilverBridgeReservation](https://github.com/Dongyang-Mirae-University-software/SilverBridgeReservation) | 병원 예약 서비스 (NestJS) |
 | 🎯 [AiSilverBridgeSky](https://github.com/Dongyang-Mirae-University-software/AiSilverBridgeSky) | YOLO 이상 감지 모델 학습 · 추론 |
 | 🩺 [ChatSilverBridge](https://github.com/Dongyang-Mirae-University-software/ChatSilverBridge) | MedGemma 의료 챗봇 서버 |
